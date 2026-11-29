@@ -6,6 +6,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) and 
 
 Pre-release versions start at `0.5.0`. The first stable PSGallery release will be `1.0.0` once live-estate validation is complete.
 
+## [2.8.1](https://github.com/AzureLocal/azurelocal-ranger/compare/v2.8.0...v2.8.1) (2026-11-29)
+
+
+### Bug Fixes
+
+* **docs:** the collector page generator writes the 12.2611 heading the pages carry AB[#0](https://github.com/AzureLocal/azurelocal-ranger/issues/0) ([6d2c182](https://github.com/AzureLocal/azurelocal-ranger/commit/6d2c1825307f20387574f7b57e50e75b8db6f9b0))
+
 ## [2.8.0](https://github.com/AzureLocal/azurelocal-ranger/compare/v2.7.1...v2.8.0) (2026-11-26)
 
 
