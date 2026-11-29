@@ -126,7 +126,7 @@ foreach ($id in $definitions.Keys) {
     [void]$sb.AppendLine('The collector status in the manifest is one of `success`, `partial`, `failed`, `skipped` or `not-applicable`. Since v2.7.0 the entry also carries `degraded`, `degradationCount` and `degradations` (source and message of every non-fatal read that failed), and a degraded collector adds an informational finding. Debug-level detail is in `ranger.log`.')
     [void]$sb.AppendLine()
     if (@($n.New2609).Count -gt 0) {
-        [void]$sb.AppendLine('## Azure Local 12.2609 (latest) coverage')
+        [void]$sb.AppendLine('## Azure Local 12.2609 coverage (unchanged in 12.2611, the latest)')
         [void]$sb.AppendLine()
         [void]$sb.AppendLine('| Item | Manifest path | Microsoft Learn |')
         [void]$sb.AppendLine('| --- | --- | --- |')
