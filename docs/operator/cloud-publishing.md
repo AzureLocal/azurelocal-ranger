@@ -38,7 +38,7 @@ Default: `manifest`, `evidence`, `packageIndex`, `runLog`.
 ### RBAC requirements
 
 Assign **Storage Blob Data Contributor** on the target container to the runner identity
-(Managed Identity, service principal, or user).
+(Managed Identity, certificate-based service principal, or user).
 
 ```powershell
 $storageId = (Get-AzStorageAccount -ResourceGroupName rg-ranger -Name stircompliance).Id
@@ -53,7 +53,7 @@ New-AzRoleAssignment `
 Ranger tries the following in order:
 
 1. **Managed Identity** — if `AZURE_CLIENT_ID` is set or `authMethod: managedIdentity`
-2. **Entra RBAC** — active `Get-AzContext` (service principal or interactive login)
+2. **Entra RBAC** — active `Get-AzContext` (certificate-based service principal or interactive login)
 3. **SAS from Key Vault** — if `sasRef` is set in config
 
 ### Configuration

@@ -72,7 +72,7 @@ The planned credential resolution order is:
 2. Key Vault reference via `keyvault://<vault>/<secret>`
 3. interactive prompt
 
-Azure authentication can use an existing Az context, interactive login, service principal, or managed identity. Cluster and domain discovery use Windows credentials appropriate for WinRM and directory read access. Dell-first hardware discovery uses Redfish credentials for iDRAC.
+Azure authentication can use an existing Az context, interactive login, a certificate-based service principal, or managed identity. Cluster and domain discovery use Windows credentials appropriate for WinRM and directory read access. Dell-first hardware discovery uses Redfish credentials for iDRAC.
 
 See [Operator Authentication](../operator/authentication.md) and [Configuration Model](configuration-model.md) for details.
 

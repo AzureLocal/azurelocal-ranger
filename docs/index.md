@@ -45,7 +45,7 @@ Three ways to run Ranger, ranked. Pick the one that matches how thorough you wan
 Invoke-AzureLocalRanger -Wizard
 ```
 
-Walks every question, validates GUIDs inline, shows a review screen before anything runs, and saves a reusable YAML config for next time. Supports all six Azure auth methods (`existing-context`, runtime prompt, `service-principal`, `managed-identity`, `device-code`, `azure-cli`), an optional BMC endpoints section, and per-run mode selection (current-state vs as-built). See the [Wizard Guide](operator/wizard-guide.md).
+Walks every question, validates GUIDs inline, shows a review screen before anything runs, and saves a reusable YAML config for next time. Supports all six Azure auth methods (`existing-context`, runtime prompt, `service-principal-cert`, `managed-identity`, `device-code`, `azure-cli`), an optional BMC endpoints section, and per-run mode selection (current-state vs as-built). See the [Wizard Guide](operator/wizard-guide.md).
 
 ### Path 2 — Config file + run
 

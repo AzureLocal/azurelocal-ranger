@@ -92,7 +92,7 @@ Symptoms:
 
 Check:
 
-- current Az context or service principal configuration
+- current Az context or certificate-based service principal configuration
 - subscription and tenant alignment
 - RBAC scope for the selected resource group or Azure Local instance
 
@@ -118,6 +118,20 @@ Check:
 - correct endpoint names or IPs
 - credential validity
 - certificate or TLS trust posture
+
+### Certificate Sign-In Fails (`service-principal-cert`)
+
+- `requires credentials.azure.clientId` or `requires a tenantId`: both are mandatory for this method.
+- `requires certificateThumbprint or certificatePath`: set one. A thumbprint is looked up in the certificate store of the account that runs Ranger; a path must point at a PFX or PEM file that exists on the execution host.
+- Sign-in succeeds but queries return nothing: the app registration needs the Azure RBAC Reader role on the subscription or resource group in scope.
+
+### Design Comparison Reports `not-comparable`
+
+`Compare-RangerDesign` found no section it compares in the design record (for example a file cut for another tool). Point `-DesignPath` at the instance's `infrastructure.yml` (schema 5). A planning-scope file from Trailwright may lack port MAC addresses until hardware discovery fills them; those rows read `not captured`, not drift. Field mapping: [Design versus as-built](../reference/design-vs-as-built.md).
+
+### Publish-RangerRun Cannot Authenticate
+
+`Publish-RangerRun` tries a managed identity, then Entra RBAC from the current Az context, then a SAS read from Key Vault (`-AuthMethod sasFromKeyVault -SasRef keyvault://<vault>/<secret>`). Choose one with `-AuthMethod` to see which step fails. `-PathTemplate` and `-Include` (`manifest`, `evidence`, `packageIndex`, `runLog`, `reports`, `powerbi`, `full`) override the config; `-Offline` plans the upload without calling Azure. See [Cloud Publishing](cloud-publishing.md).
 
 ### Key Vault Resolution Fails
 

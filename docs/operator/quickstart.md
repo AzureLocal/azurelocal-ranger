@@ -22,7 +22,7 @@ Pick the path that matches how thorough you want to be. All three produce the sa
 Invoke-AzureLocalRanger -Wizard
 ```
 
-The wizard walks every question — environment, cluster, Azure auth, optional BMC, output mode, scope — with inline GUID validation and a review screen before anything runs. Supports all six Azure auth methods (`existing-context`, runtime prompt, `service-principal`, `managed-identity`, `device-code`, `azure-cli`). At the end you can save the YAML config, launch a run immediately, or both. Existing save paths trigger an overwrite confirmation rather than being silently clobbered.
+The wizard walks every question — environment, cluster, Azure auth, optional BMC, output mode, scope — with inline GUID validation and a review screen before anything runs. Supports all six Azure auth methods (`existing-context`, runtime prompt, `service-principal-cert`, `managed-identity`, `device-code`, `azure-cli`). At the end you can save the YAML config, launch a run immediately, or both. Existing save paths trigger an overwrite confirmation rather than being silently clobbered.
 
 See the [Wizard Guide](wizard-guide.md) for a full walkthrough with example answers.
 
@@ -141,7 +141,7 @@ Invoke-AzureLocalRanger \
 
 Recommended unattended credential posture:
 
-- Azure: service principal, managed identity, or pre-existing Az context
+- Azure: service principal with a certificate, managed identity, or pre-existing Az context
 - Secrets: `keyvault://` references instead of inline passwords
 - Scheduler templates: see `samples/task-scheduler-azurelocalranger.xml` and `samples/github-actions-scheduled-ranger.yml`
 

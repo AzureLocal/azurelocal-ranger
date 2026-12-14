@@ -27,7 +27,7 @@ targets:
 
 credentials:
   azure:
-    method: existing-context              # Options: existing-context | device-code | service-principal | managed-identity | azure-cli
+    method: existing-context              # Options: existing-context | device-code | service-principal-cert | managed-identity | azure-cli
     useAzureCliFallback: true             # Fall back to az cli token if Connect-AzAccount context is missing
   cluster:
     username:                             # Optional; interactive runs prompt when needed

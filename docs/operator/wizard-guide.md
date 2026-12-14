@@ -114,7 +114,7 @@ Leave all three blank to skip Azure-side discovery. Ranger will still collect al
   Credential strategies:
     [1] Current session context (uses Connect-AzAccount session)
     [2] Prompt at run time (Get-Credential for cluster + domain)
-    [3] Service principal (clientId + clientSecret or keyvault:// ref)
+    [3] Service principal (certificate-based identities: edit the saved config, see Authentication)
     [4] Managed identity (Azure VM / Arc machine runners)
     [5] Device code (browser-based Entra sign-in)
     [6] Azure CLI (az login session)
@@ -125,7 +125,7 @@ Credential strategy [1]:
 | --- | --- | --- | --- |
 | **1** | Current session context | `existing-context` | Interactive runs where you've already run `Connect-AzAccount`. Ranger still prompts for a cluster WinRM credential when local collection needs one. |
 | **2** | Prompt at run time | `existing-context` (with `promptForMissingCredentials: true`) | First run, or when the current session account doesn't have cluster WinRM access |
-| **3** | Service principal | `service-principal` | CI / scheduled runs. Wizard prompts for the client ID and an optional `keyvault://` secret reference. |
+| **3** | Service principal | set `service-principal-cert` in the saved config | CI / scheduled runs. Use a certificate (`certificateThumbprint` or `certificatePath`) rather than a shared secret; see [Authentication](authentication.md). Prefer strategy 4 on Azure-hosted runners. |
 | **4** | Managed identity | `managed-identity` | Runners hosted on an Azure VM or an Arc-enabled machine with a system or user-assigned identity |
 | **5** | Device code | `device-code` | Runners without a browser, signing in interactively on another device |
 | **6** | Azure CLI | `azure-cli` | Runners where `az login` is established. Ranger imports a subscription-scoped ARM token into Az PowerShell before discovery. |
@@ -143,13 +143,7 @@ Domain username (DOMAIN\user, blank = same as cluster):
 
 ### Strategy 3 — Service principal
 
-```
-Service principal client ID (GUID): 2c57833c-5fe3-4fa3-9699-04f4168c1c0f
-Client secret keyvault:// reference (or leave blank to prompt at run time):
-  keyvault://<your-vault>/<secret-name>
-```
-
-The client ID is validated as a GUID inline — if you mistype it, the wizard re-prompts. The secret reference is optional; if blank, Ranger prompts for the secret at run time using `Read-Host -AsSecureString`.
+The wizard asks for the client ID, validated as a GUID inline (a mistyped value re-prompts). Ranger's documented unattended identity is a certificate, which the wizard does not collect: after the wizard saves the config, set `method: service-principal-cert` and add `certificateThumbprint` (or `certificatePath`) as shown under [Authentication](authentication.md#azure-authentication-options).
 
 > [!NOTE]
 > Passwords and secrets are **never stored in the config file**. The wizard stores only a `keyvault://` reference or a username; the actual secret is resolved from Key Vault or prompted interactively at run time.
@@ -344,14 +338,12 @@ behavior:
   transport: auto
 ```
 
-If you chose strategy 3 (service principal) and configured BMC endpoints, the wizard also emits the matching fields:
+If you configured BMC endpoints, the wizard also emits the matching fields:
 
 ```yaml
 credentials:
   azure:
-    method: service-principal
-    clientId: 2c57833c-5fe3-4fa3-9699-04f4168c1c0f
-    clientSecretRef: keyvault://<your-vault>/<secret-name>
+    method: managed-identity
   bmc:
     username: idrac_azl_admin
 

@@ -56,7 +56,7 @@ In interactive sessions, two prompts fire automatically when their values are no
 | `-DegradationMode` | `string` | No | `graceful` or `strict`. Overrides `behavior.degradationMode` |
 | `-RetryCount` | `int` | No | WinRM retry attempts. Overrides `behavior.retryCount` |
 | `-TimeoutSeconds` | `int` | No | WinRM operation timeout in seconds. Overrides `behavior.timeoutSeconds` |
-| `-AzureMethod` | `string` | No | Azure auth method: `existing-context`, `managed-identity`, `device-code`, `service-principal`, `service-principal-cert`, `azure-cli`. Overrides `credentials.azure.method` |
+| `-AzureMethod` | `string` | No | Azure auth method: `existing-context`, `managed-identity`, `device-code`, `service-principal-cert`, `azure-cli`. Overrides `credentials.azure.method` |
 | `-ClusterName` | `string` | No | Display name used in reports. Overrides `environment.clusterName` |
 | `-Wizard` | `switch` | No | v1.6.0 (#211). Dispatch to the interactive wizard (same as `Invoke-RangerWizard`) |
 | `-OutputConfigPath` | `string` | No | With `-Wizard`: pre-fill the save path for the generated config |
@@ -87,7 +87,7 @@ The wizard walks through:
 1. Environment name and cluster display name
 2. Cluster FQDN and node FQDNs (leave blank to auto-discover from Arc)
 3. Azure subscription ID, tenant ID, and resource group (GUIDs validated inline)
-4. Credential strategy — one of six: `existing-context`, runtime `prompt`, `service-principal`, `managed-identity`, `device-code`, `azure-cli`
+4. Credential strategy — one of six: `existing-context`, runtime `prompt`, `service-principal-cert`, `managed-identity`, `device-code`, `azure-cli`
 5. BMC / iDRAC — optional endpoint IPs for hardware and OEM collection
 6. Output — run mode (`current-state` or `as-built`), root path, report formats
 7. Scope — include or exclude specific data domains
@@ -122,7 +122,7 @@ Use `-Unattended` for Task Scheduler, GitHub Actions, and other non-interactive 
 Recommended pattern:
 
 - store Azure secrets in Key Vault and reference them through `keyvault://<vault>/<secret>`
-- use a service principal, managed identity, or existing Az context for Azure authentication
+- use a certificate-based service principal, managed identity, or existing Az context for Azure authentication
 - keep cluster, domain, and BMC credentials pre-resolved in config or injected by the scheduler
 - set `-OutputPath` to a central share or artifact folder when multiple runs must be retained
 
@@ -203,6 +203,18 @@ Get-RangerRemediation -ManifestPath .\audit-manifest.json -Commit -IncludeDepend
 
 Returns `design-comparison.v1`: a summary (match, drift, missing, not captured, not comparable, errors, warnings, coverage) and one finding row per compared item with status, severity and a Learn link. A design record that holds no section Ranger compares (a file cut for another tool) gives one `not-comparable` row and `summary.comparable: false`, not an empty clean table. Ranger is compare-only after the deployment: the comparison is the drift report, and nothing is written back to the file or the registry. Field mapping: [Design versus as-built](../reference/design-vs-as-built.md).
 
+## Export-RangerWafConfig and Import-RangerWafConfig
+
+v2.0.0 (#226). Copy the active Well-Architected rule configuration out, edit it and put it back. Neither command touches a cluster or Azure.
+
+| Command | Parameter | Description |
+| --- | --- | --- |
+| `Export-RangerWafConfig` | `-OutputPath` | Where to write the rules; default `waf-rules.json` in the current folder |
+| `Import-RangerWafConfig` | `-Path` | The `waf-rules.json` to install over the module's active rules |
+| `Import-RangerWafConfig` | `-Validate` | Schema-check the file without writing |
+| `Import-RangerWafConfig` | `-Default` | Restore the module's baseline rules from the shipped backup |
+| `Import-RangerWafConfig` | `-ReRun`, `-ManifestPath` | Re-evaluate the rules against a saved manifest and return the result so reports can be re-rendered |
+
 ## Publish-RangerRun
 
 v2.3.0 (#244). Push an already-written Ranger run package to Azure Blob Storage and update the per-cluster catalog and account-level index blob. Optionally streams `RangerRun_CL` and `RangerFinding_CL` telemetry to a Log Analytics Workspace via DCE/DCR. See [Cloud Publishing](cloud-publishing.md) for full setup.
@@ -215,6 +227,12 @@ v2.3.0 (#244). Push an already-written Ranger run package to Azure Blob Storage 
 | `-LogAnalyticsWorkspaceId` | `string` | No | Workspace ID for Log Analytics telemetry |
 | `-DcrImmutableId` | `string` | No | DCR immutable ID for Log Analytics ingestion |
 | `-DceEndpoint` | `string` | No | Data Collection Endpoint URL |
+| `-ConfigPath` | `string` | No | A Ranger config whose `output.remoteStorage` block supplies the values below; explicit parameters win |
+| `-PathTemplate` | `string` | No | Blob path template; default `{cluster}/{yyyy-MM-dd}/{runId}` |
+| `-Include` | `string[]` | No | Artifact categories: `manifest`, `evidence`, `packageIndex`, `runLog`, `reports`, `powerbi`, `full` |
+| `-AuthMethod` | `string` | No | `default` (managed identity, then Entra RBAC, then SAS from Key Vault), `managedIdentity`, `entraRbac` or `sasFromKeyVault` |
+| `-SasRef` | `string` | No | `keyvault://<vault>/<secret>` reference to a SAS token; only with `-AuthMethod sasFromKeyVault` |
+| `-Redact`, `-RedactTerm`, `-RedactSeed` | | No | Publish a pseudonymised copy of the package; the package on disk is not changed |
 | `-Offline` | `switch` | No | Skip upload; validate and report only |
 
 ```powershell

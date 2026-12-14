@@ -119,7 +119,7 @@ BMC endpoints enable the Dell/Redfish hardware collector. Leave the arrays empty
 
 ### `credentials` — how to authenticate
 
-- **Azure** — `existing-context` reuses `Get-AzContext`; `device-code` prompts in-browser; `managed-identity` is for Azure-hosted runners; `service-principal` reads from environment variables or a Key Vault; `azure-cli` falls back to `az account get-access-token`.
+- **Azure** — `existing-context` reuses `Get-AzContext`; `device-code` prompts in-browser; `managed-identity` is for Azure-hosted runners; `service-principal-cert` signs in with a certificate (thumbprint or file); `azure-cli` falls back to `az account get-access-token`.
 - **Cluster / Domain / BMC** — supply a username + a `passwordRef`. Supported schemes: `keyvault://<vault>/<secret>`, `env://<VAR>`, `secret-store://<vault>/<name>`. Leave `passwordRef` blank to be prompted (requires `behavior.promptForMissingCredentials: true`).
 
 ### `domains` — scope control

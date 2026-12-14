@@ -50,7 +50,7 @@ Full checklist: [Prerequisites Guide](docs/prerequisites.md). Run `Test-AzureLoc
 | Azure permissions | Reader on the subscription or resource group of the cluster; Key Vault secret read (`Key Vault Secrets User` or an access policy) when `keyvault://` credential references are used. `Test-RangerPermissions` audits RBAC and provider registration before a run |
 | Cluster access | Local administrator or equivalent read access over WinRM to every node; Active Directory read for domain-joined environments |
 | Network ports | TCP 5985/5986 (WinRM) to nodes; TCP 443 to Azure Resource Manager, Azure Arc, Key Vault and monitoring endpoints; TCP 389/636 to a domain controller for AD collection; TCP 443 to each BMC (Redfish) only when hardware discovery is enabled (BMC credentials required; Dell iDRAC is the supported Redfish path) |
-| Credentials | Never stored in the config file. Use `keyvault://<vault>/<secret>` references, the runtime prompt, or an Azure managed identity. Azure auth methods: existing context, runtime prompt, service principal, managed identity, device code, Azure CLI |
+| Credentials | Never stored in the config file. Use `keyvault://<vault>/<secret>` references, the runtime prompt, or an Azure managed identity. Azure auth methods: existing context, runtime prompt, service principal with a certificate, managed identity, device code, Azure CLI |
 ## Quick Start
 
 Three ways to run Ranger, ranked. Pick the one that matches how thorough you want to be.
@@ -125,7 +125,7 @@ Surveyor (sizing handoff) -> Trailwright (infrastructure.yml) -> hardware discov
 | Out | The as-built record | `audit-manifest.json` and the HTML, Excel and Word reports under `C:\AzureLocalRanger\<environment>-<mode>-<timestamp>\`, and `as-built-snapshot.v1` |
 | Out | The drift report | `design-comparison.json` and `design-comparison.html` from `Compare-RangerDesign` (`design-comparison.v1`: match, drift, missing, not captured, not comparable) |
 
-The deployment tools write the file (Trailwright, the toolkit's discovery write-back); Ranger only reads it. The newest platform evidence Ranger collects was added in Azure Local 12.2609 and carries into 12.2611.1004.9 (OS 26100.33822), the current release.
+The deployment tools write the file (Trailwright, the toolkit's discovery write-back); Ranger only reads it. The newest platform evidence Ranger collects was added in Azure Local 12.2609 and carries into Azure Local 12.2611, the current release (newest build checked: 12.2611.1004.12, OS 26100.34029, available 2026-12-10, per [Azure Local release information](https://learn.microsoft.com/azure/azure-local/release-information-23h2?view=azloc-2611)).
 
 ## Commands
 

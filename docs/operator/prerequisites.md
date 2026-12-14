@@ -14,7 +14,7 @@ Complete these steps once before your first run:
 - [ ] `Import-Module` from a local clone (or install from PSGallery once publication is complete)
 - [ ] `Test-AzureLocalRangerPrerequisites -InstallPrerequisites` passes all checks
 - [ ] WinRM TrustedHosts configured to include cluster node IPs and cluster VIP
-- [ ] Azure context established (`Connect-AzAccount`) or service-principal provided in config
+- [ ] Azure context established (`Connect-AzAccount`) or a certificate-based service principal (`service-principal-cert`) in config
 - [ ] Config file generated and required fields filled in
 
 See the sections below for details on each step.

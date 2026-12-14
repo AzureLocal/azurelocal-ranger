@@ -34,7 +34,7 @@ The collector status in the manifest is one of `success`, `partial`, `failed`, `
 
 | Item | Manifest path | Microsoft Learn |
 | --- | --- | --- |
-| Rack aware cluster zones | `domains.clusterNode.rackAware` | [https://learn.microsoft.com/azure/azure-local/concepts/rack-aware-cluster-reference-architecture](https://learn.microsoft.com/azure/azure-local/concepts/rack-aware-cluster-reference-architecture) |
-| SBE / OEM update detail | `domains.clusterNode.solutionUpdateDetail` | [https://learn.microsoft.com/azure/azure-local/update/solution-builder-extension](https://learn.microsoft.com/azure/azure-local/update/solution-builder-extension) |
+| Rack aware cluster zones | `domains.clusterNode.rackAware` | [https://learn.microsoft.com/azure/azure-local/concepts/rack-aware-cluster-reference-architecture?view=azloc-2611](https://learn.microsoft.com/azure/azure-local/concepts/rack-aware-cluster-reference-architecture?view=azloc-2611) |
+| SBE / OEM update detail | `domains.clusterNode.solutionUpdateDetail` | [https://learn.microsoft.com/azure/azure-local/update/solution-builder-extension?view=azloc-2611](https://learn.microsoft.com/azure/azure-local/update/solution-builder-extension?view=azloc-2611) |
 
 Details: [Platform evidence for 12.2609](../platform-2609-evidence.md).

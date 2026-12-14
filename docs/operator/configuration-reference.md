@@ -101,17 +101,17 @@ Valid values for `method`:
 | `existing-context` | Uses the current `Get-AzContext` session. Requires `Connect-AzAccount` before running. |
 | `managed-identity` | Uses the managed identity of the execution host. For Azure-hosted runners. |
 | `device-code` | Prompts for device-code interactive authentication. |
-| `service-principal` | Uses `credentials.azure.clientId` + `credentials.azure.clientSecretRef`. |
+| `service-principal-cert` | Signs in as an app registration with a certificate: `credentials.azure.clientId`, `tenantId`, and either `certificateThumbprint` (certificate in the local store) or `certificatePath` to a PFX or PEM file. |
 | `azure-cli` | Falls back to Azure CLI (`az login`) context. |
 
-For service principal:
+For a service principal with a certificate:
 
 ```yaml
 credentials:
   azure:
-    method: service-principal
+    method: service-principal-cert
     clientId: 22222222-2222-2222-2222-222222222222
-    clientSecretRef: keyvault://kv-ranger/sp-secret
+    certificateThumbprint: 0000000000000000000000000000000000000000
     tenantId: 11111111-1111-1111-1111-111111111111
 ```
 
@@ -261,7 +261,7 @@ behavior:
 
 ## Key Vault References
 
-Any `password`, `clientSecret`, or similar credential field can be replaced with a Key Vault reference URI:
+Any `password` or similar credential field can be replaced with a Key Vault reference URI:
 
 ```text
 keyvault://<vault-name>/<secret-name>

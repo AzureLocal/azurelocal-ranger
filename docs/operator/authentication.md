@@ -40,13 +40,13 @@ That order keeps automation possible while still allowing ad-hoc use.
 
 ## Azure Authentication Options
 
-Azure-side discovery supports six methods, all selectable via the wizard (`Invoke-AzureLocalRanger -Wizard`) or the `credentials.azure.method` field in a config file:
+Azure-side discovery supports these methods, all selectable via the wizard (`Invoke-AzureLocalRanger -Wizard`) or the `credentials.azure.method` field in a config file:
 
 | # | Method value | Strategy | When to use |
 | --- | --- | --- | --- |
 | 1 | `existing-context` | Current Az context | Interactive runs after `Connect-AzAccount` |
 | 2 | `existing-context` (+ `promptForMissingCredentials: true`) | Runtime prompt for cluster / domain creds | First run, or when the Az context account lacks cluster WinRM access |
-| 3 | `service-principal` | Client ID + client secret (or `keyvault://` ref) / cert | CI / scheduled runs with a non-user identity |
+| 3 | `service-principal-cert` | Client ID + certificate (`certificateThumbprint` from the local store, or `certificatePath` to a PFX or PEM file) and a tenant ID | CI / scheduled runs with a non-user identity. Prefer a managed identity (method 4) where the runner is in Azure; use a certificate where it is not. Ranger documents no shared-secret option |
 | 4 | `managed-identity` | System- or user-assigned managed identity | Runners hosted on an Azure VM or Arc-enabled machine |
 | 5 | `device-code` | Browser-based Entra sign-in on a separate device | Runners without a browser (or disconnected shells) |
 | 6 | `azure-cli` | `az login` session | Runners where `az` is established. Ranger requests a subscription-scoped ARM token and imports it into Az PowerShell before discovery. |
