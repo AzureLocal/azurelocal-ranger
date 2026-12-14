@@ -31,8 +31,8 @@ $notes = @{
         Access = 'WinRM (or Arc Run Command) to the cluster nodes with a cluster credential that can read Failover Clustering, CIM and the Solution Update cmdlets. Read-only.'
         Skips = 'Skipped when no cluster transport is reachable (connectivity matrix) and the collector is optional; otherwise the run fails because every other collector needs the node list.'
         New2609 = @(
-            @('Rack aware cluster zones', 'domains.clusterNode.rackAware', 'https://learn.microsoft.com/azure/azure-local/concepts/rack-aware-cluster-reference-architecture'),
-            @('SBE / OEM update detail', 'domains.clusterNode.solutionUpdateDetail', 'https://learn.microsoft.com/azure/azure-local/update/solution-builder-extension')
+            @('Rack aware cluster zones', 'domains.clusterNode.rackAware', 'https://learn.microsoft.com/azure/azure-local/concepts/rack-aware-cluster-reference-architecture?view=azloc-2611'),
+            @('SBE / OEM update detail', 'domains.clusterNode.solutionUpdateDetail', 'https://learn.microsoft.com/azure/azure-local/update/solution-builder-extension?view=azloc-2611')
         )
     }
     'hardware' = @{
@@ -54,12 +54,12 @@ $notes = @{
         Access = 'WinRM to the nodes for VMs, certificates, BitLocker, Defender and Active Directory; Azure Resource Manager and Resource Graph with at least Reader on the cluster resource group. Read-only.'
         Skips = 'Azure reads degrade (not fail) when ARM returns 403, 404 or throttling: the item is listed in manifest.run.skippedResources and in the collector degradations.'
         New2609 = @(
-            @('Arc gateway resources and per-node routing', 'domains.azureIntegration.arcGateways, arcGatewayNodeRouting', 'https://learn.microsoft.com/azure/azure-local/deploy/deployment-azure-arc-gateway-overview'),
-            @('Security baseline compliance score', 'domains.azureIntegration.securityBaseline', 'https://learn.microsoft.com/azure/azure-local/manage/manage-secure-baseline'),
-            @('Secure Boot 2023 certificate status', 'domains.identitySecurity.secureBootCertificates', 'https://learn.microsoft.com/azure/azure-local/manage/manage-secure-boot-updates'),
-            @('Backup key vault candidates (automatic key backup, preview)', 'domains.azureIntegration.keyBackup', 'https://learn.microsoft.com/azure/azure-local/manage/trusted-launch-vm-overview'),
-            @('Local identity with Key Vault and internal DNS (preview)', 'domains.identitySecurity.localIdentity', 'https://learn.microsoft.com/azure/azure-local/deploy/deployment-local-identity-with-key-vault'),
-            @('Private path network indicators', 'domains.azureIntegration.privatePath', 'https://learn.microsoft.com/azure/azure-local/concepts/private-path-network-overview')
+            @('Arc gateway resources and per-node routing', 'domains.azureIntegration.arcGateways, arcGatewayNodeRouting', 'https://learn.microsoft.com/azure/azure-local/deploy/deployment-azure-arc-gateway-overview?view=azloc-2611'),
+            @('Security baseline compliance score', 'domains.azureIntegration.securityBaseline', 'https://learn.microsoft.com/azure/azure-local/manage/manage-secure-baseline?view=azloc-2611'),
+            @('Secure Boot 2023 certificate status', 'domains.identitySecurity.secureBootCertificates', 'https://learn.microsoft.com/azure/azure-local/manage/manage-secure-boot-updates?view=azloc-2611'),
+            @('Backup key vault candidates (automatic key backup, preview)', 'domains.azureIntegration.keyBackup', 'https://learn.microsoft.com/azure/azure-local/manage/trusted-launch-vm-overview?view=azloc-2611'),
+            @('Local identity with Key Vault and internal DNS (preview)', 'domains.identitySecurity.localIdentity', 'https://learn.microsoft.com/azure/azure-local/deploy/deployment-local-identity-with-key-vault?view=azloc-2611'),
+            @('Private path network indicators', 'domains.azureIntegration.privatePath', 'https://learn.microsoft.com/azure/azure-local/concepts/private-path-network-overview?view=azloc-2611')
         )
     }
     'monitoring-observability' = @{
